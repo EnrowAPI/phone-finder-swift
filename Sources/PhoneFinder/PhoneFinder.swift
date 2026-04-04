@@ -49,20 +49,23 @@ public struct BulkPhoneResults: Codable, Sendable {
 
 public struct BulkSearch: Sendable {
     public let linkedinUrl: String?
-    public let fullName: String?
+    public let firstName: String?
+    public let lastName: String?
     public let companyDomain: String?
     public let companyName: String?
-    public let custom: [String: String]?
+    public let custom: String?
 
     public init(
         linkedinUrl: String? = nil,
-        fullName: String? = nil,
+        firstName: String? = nil,
+        lastName: String? = nil,
         companyDomain: String? = nil,
         companyName: String? = nil,
-        custom: [String: String]? = nil
+        custom: String? = nil
     ) {
         self.linkedinUrl = linkedinUrl
-        self.fullName = fullName
+        self.firstName = firstName
+        self.lastName = lastName
         self.companyDomain = companyDomain
         self.companyName = companyName
         self.custom = custom
@@ -89,16 +92,20 @@ public struct PhoneFinder: Sendable {
     public static func find(
         apiKey: String,
         linkedinUrl: String? = nil,
-        fullName: String? = nil,
+        firstName: String? = nil,
+        lastName: String? = nil,
         companyDomain: String? = nil,
         companyName: String? = nil,
+        custom: String? = nil,
         webhook: String? = nil
     ) async throws -> PhoneResult {
         var body: [String: Any] = [:]
         if let linkedinUrl { body["linkedin_url"] = linkedinUrl }
-        if let fullName { body["fullname"] = fullName }
+        if let firstName { body["first_name"] = firstName }
+        if let lastName { body["last_name"] = lastName }
         if let companyDomain { body["company_domain"] = companyDomain }
         if let companyName { body["company_name"] = companyName }
+        if let custom { body["custom"] = custom }
 
         if let webhook {
             body["settings"] = ["webhook": webhook]
@@ -126,7 +133,8 @@ public struct PhoneFinder: Sendable {
         let mapped: [[String: Any]] = searches.map { s in
             var entry: [String: Any] = [:]
             if let u = s.linkedinUrl { entry["linkedin_url"] = u }
-            if let n = s.fullName { entry["fullname"] = n }
+            if let f = s.firstName { entry["first_name"] = f }
+            if let l = s.lastName { entry["last_name"] = l }
             if let d = s.companyDomain { entry["company_domain"] = d }
             if let n = s.companyName { entry["company_name"] = n }
             if let c = s.custom { entry["custom"] = c }
