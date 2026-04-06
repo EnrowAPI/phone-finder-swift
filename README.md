@@ -2,6 +2,8 @@
 
 [![Swift 5.9+](https://img.shields.io/badge/Swift-5.9+-orange.svg)](https://swift.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+[![GitHub stars](https://img.shields.io/github/stars/EnrowAPI/phone-finder-swift)](https://github.com/EnrowAPI/phone-finder-swift)
+[![Last commit](https://img.shields.io/github/last-commit/EnrowAPI/phone-finder-swift)](https://github.com/EnrowAPI/phone-finder-swift/commits)
 
 Find mobile phone numbers from LinkedIn profiles or a name and company. Integrate phone discovery into your iOS or macOS app, sales outreach, or enrichment pipeline.
 
@@ -13,7 +15,7 @@ Add the package with Swift Package Manager:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/enrow/phone-finder-swift", from: "1.0.0"),
+    .package(url: "https://github.com/EnrowAPI/phone-finder-swift", from: "1.0.0"),
 ]
 ```
 
@@ -109,7 +111,7 @@ Register at [app.enrow.io](https://app.enrow.io) to get your API key. You get **
 ## Documentation
 
 - [Enrow API documentation](https://docs.enrow.io)
-- [Full Enrow SDK](https://github.com/enrow/enrow-swift) -- includes email finder, email verifier, reverse email lookup, and more
+- [Full Enrow SDK](https://github.com/EnrowAPI/enrow-swift) -- includes email finder, email verifier, reverse email lookup, and more
 
 ## License
 
